@@ -31,6 +31,7 @@ public class MainCharacterController : MonoBehaviour
     private ParticleSystem.MainModule main1;
     private ParticleSystem.MainModule main2;
     public keyBindConfig keyBindConfig;
+    public float Playerscale;
 
     // Start is called before the first frame update
     void Start()
@@ -119,7 +120,7 @@ public class MainCharacterController : MonoBehaviour
                 Rigidbody.velocity = new Vector2(-Xforce, Rigidbody.velocity.y);
                 if (!AnimName.Contains("ATK"))
                 {
-                    Transform.localScale = new Vector2(-1, 1);
+                    Transform.localScale = new Vector2(-Playerscale, Playerscale);
                 }
             }
             else if (Input.GetKey(KeyCode.D))
@@ -127,7 +128,7 @@ public class MainCharacterController : MonoBehaviour
                 Rigidbody.velocity = new Vector2(Xforce, Rigidbody.velocity.y);
                 if (!AnimName.Contains("ATK"))
                 {
-                    Transform.localScale = new Vector2(1, 1);
+                    Transform.localScale = new Vector2(Playerscale, Playerscale);
                 }
             }
             if (Input.GetKeyUp(KeyCode.A))
@@ -227,9 +228,9 @@ public class MainCharacterController : MonoBehaviour
             if ((AnimName == "ATK 0" || AnimName == "ATK 1") && LastAnimName != AnimName)
             {
                 if (Input.GetKey(KeyCode.D))
-                    Transform.localScale = new Vector2(1, 1);
+                    Transform.localScale = new Vector2(Playerscale, Playerscale);
                 if (Input.GetKey(KeyCode.A))
-                    Transform.localScale = new Vector2(-1, 1);
+                    Transform.localScale = new Vector2(-Playerscale, Playerscale);
             }
         }
         //����
@@ -286,7 +287,7 @@ public class MainCharacterController : MonoBehaviour
         // 后坐力：方向永远与攻击方向相反。
         // 攻击方向 = 角色朝向（localScale.x：1 朝右 / -1 朝左），
         // 所以朝向为正时向左退，朝向为负时向右退；不再依赖命中点/世界坐标。
-        float facing = Transform.localScale.x >= 0f ? 1f : -1f;
+        float facing = Transform.localScale.x >= 0f ? Playerscale : -Playerscale;
         Rigidbody.velocity = new Vector2(-facing * 20f, Rigidbody.velocity.y);
     }
     public void HitUpFunction()

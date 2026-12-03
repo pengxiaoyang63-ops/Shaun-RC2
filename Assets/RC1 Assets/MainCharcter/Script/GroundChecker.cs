@@ -14,6 +14,12 @@ public class PlayerGroundCheck : MonoBehaviour
         }
     }
 
+    void OnCollisionStay(Collision collision)
+    {
+        MainCharacterController.CurrentHeight = 0;
+        MainCharacterController.Isgrounded = true;
+        MainCharacterController.Jump = false;
+    }
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
