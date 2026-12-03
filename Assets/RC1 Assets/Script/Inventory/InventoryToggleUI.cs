@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 public class InventoryToggleUI : MonoBehaviour
 {
     [SerializeField] private Key toggleKey = Key.E;
@@ -16,6 +17,8 @@ public class InventoryToggleUI : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current[toggleKey].wasPressedThisFrame)
             SetOpen(!isOpen);
+        
+        //Refresh();
     }
 
     public void SetOpen(bool open)
@@ -24,16 +27,42 @@ public class InventoryToggleUI : MonoBehaviour
 
         for (int i = 0; i < transform.childCount; i++)
             transform.GetChild(i).gameObject.SetActive(open);
-            
-        // // Pause the game when the inventory is open
-        // if (open)
-        // {
-        //     timeScaleBeforeOpen = Time.timeScale;
-        //     Time.timeScale = 0f;
-        // }
-        // else
-        // {
-        //     Time.timeScale = timeScaleBeforeOpen;
-        // }
+
+        if (open) Refresh();
+
     }
+
+    public void Refresh()
+    {
+        
+        Transform slots = GameObject.Find("InventoryUI/Inventory1/Slots").transform;
+        Transform items = GameObject.Find("obtainableInventoryItems").transform;
+
+        int i = 0;
+
+        foreach (Transform slot in slots)
+        {
+            Image img = slot.Find("Icon").GetComponent<Image>();
+            img.preserveAspect = true;
+            img.enabled = false;
+            img.sprite = null;
+
+            if (i < items.childCount)
+            {
+                Transform item = items.GetChild(i);
+                SpriteRenderer sr = item.GetComponent<SpriteRenderer>();
+                Collectitem collect = item.GetComponent<Collectitem>();
+
+                if (sr != null && collect != null && WorldState.Instance.HasItem(collect.itemId))
+                {
+                    img.sprite = sr.sprite;
+                    img.color = sr.color;
+                    img.enabled = sr.sprite != null;
+                }
+            }
+            i++;
+        }
+    }
+
+
 }
