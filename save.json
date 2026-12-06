@@ -1,7 +1,7 @@
 {
     "playerPosition": {
-        "x": -375.1415710449219,
-        "y": -497623.4375
+        "x": 40.009124755859378,
+        "y": -31.9715633392334
     },
     "items": [
         {
@@ -10,11 +10,11 @@
         },
         {
             "itemId": "Sample2",
-            "count": 6
+            "count": 7
         },
         {
             "itemId": "Respawnable",
-            "count": 5
+            "count": 7
         }
     ]
 }
