@@ -25,3 +25,12 @@ Four `.sln` files exist (`GAL2025-2026.sln`, `GAL2025-2026Main.sln`, `Shaun RC2.
 
 ## Building
 Build via Unity Editor (File > Build Settings). No CLI build or test commands exist. Target: `StandaloneWindows64`.
+
+## Unity MCP (Editor bridge)
+`com.coplaydev.unity-mcp` 10.3.0 is installed. The Editor exposes a stdio bridge on `127.0.0.1:6401`; MCP clients launch:
+
+```
+uvx --from mcpforunityserver==10.3.0 mcp-for-unity --transport stdio
+```
+
+with `UV_PYTHON=3.12` (Python 3.15 has no prebuilt `pyyaml` wheel on Windows). Registered as `unityMCP` in the VS Code Insiders user `mcp.json` and in `~/.copilot/mcp-config.json`. The Unity Editor must be running, and clients must be restarted after config changes.

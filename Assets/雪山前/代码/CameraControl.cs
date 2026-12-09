@@ -18,9 +18,15 @@ public class CameraControl : MonoBehaviour
     void Start()
     {
         GameObject Obj = GameObject.FindGameObjectWithTag("Player");
-        Playertransform = Obj.GetComponent<Transform>();
+        if (Obj != null)
+            Playertransform = Obj.transform;
+        else
+            Debug.LogWarning($"{name}：未找到 Tag 为 Player 的对象，镜头无法跟随。", this);
+
         Obj = GameObject.Find("StoryUILogOuter");
-        storyUILogOut = Obj.GetComponent<StoryUILogOut>();
+        if (Obj != null)
+            storyUILogOut = Obj.GetComponent<StoryUILogOut>();
+
         FollowPlayer = true;
         CamIndex = 0;
         fixX = false;
@@ -30,21 +36,45 @@ public class CameraControl : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (Playertransform == null) return;
+
         UpdatePosition();
         StoryPlayCheck();
         SetPostion();
     }
+
+    private void OnEnable()
+    {
+        SaveManager.OnSaveDataLoaded += SnapToPlayer;
+    }
+
+    private void OnDisable()
+    {
+        SaveManager.OnSaveDataLoaded -= SnapToPlayer;
+    }
+
+    // 读档把玩家瞬移走之后，镜头立刻跟过去，避免镜头停在原地或飞到场景中间
+    private void SnapToPlayer()
+    {
+        if (Playertransform == null) return;
+
+        PlayerX = Playertransform.position.x;
+        PlayerY = Playertransform.position.y;
+        CamIndex = 0;
+        FollowPlayer = true;
+        SetPostion();
+    }
     void StoryPlayCheck()
     {
-        if (storyUILogOut.StoryPlay)
-            {
-                FollowPlayer = false;
-                CamIndex = 0.5f;
-            }
-            else
+        if (storyUILogOut == null || !storyUILogOut.StoryPlay)
             {
                 CamIndex = 0;
                 FollowPlayer = true;
+            }
+            else
+            {
+                FollowPlayer = false;
+                CamIndex = 0.5f;
             }
     }
     void SetPostion()

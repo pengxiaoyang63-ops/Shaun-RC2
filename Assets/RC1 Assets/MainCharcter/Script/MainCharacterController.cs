@@ -31,7 +31,7 @@ public class MainCharacterController : MonoBehaviour
     private ParticleSystem.MainModule main1;
     private ParticleSystem.MainModule main2;
     public keyBindConfig keyBindConfig;
-    public float Playerscale;
+    public float Playerscale = 1f;
 
     // Start is called before the first frame update
     void Start()
