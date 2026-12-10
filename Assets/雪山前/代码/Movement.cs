@@ -38,6 +38,7 @@ public class Movement : MonoBehaviour
     public bool WalkAnimation;
     public bool IdleAnimation;
     public Animator animator;
+    public DirectionController direction;
     void Awake()
     {
         realInputActions = inputActions != null ? inputActions : Resources.Load<InputActionAsset>("GameControls");
@@ -46,6 +47,9 @@ public class Movement : MonoBehaviour
         moveRight = playerMap.FindAction("MoveRight");
         jumpAction = playerMap.FindAction("Jump");
         dashAction = playerMap.FindAction("Dash");
+
+        if (direction == null)
+            direction = GetComponent<DirectionController>();
     }
     void OnEnable() { realInputActions.Enable(); }
     void OnDisable() { realInputActions.Disable(); }
@@ -89,14 +93,20 @@ public class Movement : MonoBehaviour
     }
     void faceupdate()
     {
-        if (FaceRight == true)
+        if (direction == null)
         {
-            faceCoefficient = 1;
+            faceCoefficient = FaceRight ? 1 : -1;
+            return;
         }
-        else
-        {
-            faceCoefficient = -1;
-        }
+
+        FaceRight = direction.IsRight;
+        faceCoefficient = direction.Sign;
+    }
+
+    void SetFacing(int sign)
+    {
+        FaceRight = sign > 0;
+        if (direction != null) direction.Request(sign);
     }
     void DoubleJumpreset()
     {
@@ -114,7 +124,7 @@ public class Movement : MonoBehaviour
     {
         if (moveLeft.IsPressed())
         {  
-            FaceRight = false;
+            SetFacing(-1);
             if (RD2.velocity.x > -maxspeed)
             {
                 RD2.velocity = new Vector2(RD2.velocity.x-1f, RD2.velocity.y);
@@ -126,7 +136,7 @@ public class Movement : MonoBehaviour
         }
         else if (moveRight.IsPressed())
         {
-            FaceRight = true;
+            SetFacing(1);
             if (RD2.velocity.x < maxspeed)
             {
                 RD2.velocity = new Vector2(RD2.velocity.x+1f, RD2.velocity.y);
