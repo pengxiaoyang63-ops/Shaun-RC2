@@ -3,31 +3,6 @@
         "x": 0.0,
         "y": 0.0
     },
-    "playerPositions": [
-        {
-            "sceneName": "SampleScene",
-            "position": {
-                "x": -7.716280937194824,
-                "y": 13.028416633605957
-            }
-        }
-    ],
-    "items": [
-        {
-            "itemId": "Sample",
-            "count": 1
-        },
-        {
-            "itemId": "Sample2",
-            "count": 9
-        },
-        {
-            "itemId": "Respawnable",
-            "count": 11
-        },
-        {
-            "itemId": "Purple_Rock",
-            "count": 3
-        }
-    ]
+    "playerPositions": [],
+    "items": []
 }

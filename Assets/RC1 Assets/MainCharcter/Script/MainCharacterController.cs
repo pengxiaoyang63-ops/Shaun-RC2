@@ -37,8 +37,8 @@ public class MainCharacterController : MonoBehaviour
     void Start()
     {
         MaxHeight = 0.25f;
-        Xforce = 20;
-        Yforce = 40;
+        Xforce = 28;
+        Yforce = 50;
         Isgrounded = false;
         CurrentHeight = 0;
         TimesinceLastAttack = 0f;
@@ -139,13 +139,13 @@ public class MainCharacterController : MonoBehaviour
             {
                 Rigidbody.velocity = new Vector2(0, Rigidbody.velocity.y);
             }
-            if (Input.GetKeyDown(KeyCode.Space) && Isgrounded == true)
+            if (Input.GetKeyDown(KeyCode.K) && Isgrounded == true)
             {
                 CurrentHeight += Time.deltaTime;
                 Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, Yforce);
                 Jump = true;
             }
-            if (Input.GetKeyDown(KeyCode.Space) && Isgrounded != true && PreGroundChecker.JumpAble == true)
+            if (Input.GetKeyDown(KeyCode.K) && Isgrounded != true && PreGroundChecker.JumpAble == true)
             {
                 PreJumped = true;
             }
@@ -167,7 +167,7 @@ public class MainCharacterController : MonoBehaviour
             }
             if (Jump)
             {
-                if (Input.GetKeyDown(KeyCode.Space) && Isgrounded == true)
+                if (Input.GetKeyDown(KeyCode.K) && Isgrounded == true)
                 {
                     animator.SetBool("Idle", false);
                     animator.SetFloat("RunSpeed", 100);
@@ -175,14 +175,14 @@ public class MainCharacterController : MonoBehaviour
                     Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, Yforce);
                     animator.SetInteger("Jump", 1);
                 }
-                else if (Input.GetKey(KeyCode.Space) && Isgrounded == false && CurrentHeight <= MaxHeight)
+                else if (Input.GetKey(KeyCode.K) && Isgrounded == false && CurrentHeight <= MaxHeight)
                 {
                     animator.SetFloat("RunSpeed", 1);
                     CurrentHeight += Time.deltaTime;
                     Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, Yforce);
                     animator.SetInteger("Jump", 1);
                 }
-                if (Input.GetKeyUp(KeyCode.Space) && Isgrounded == false && CurrentHeight <= MaxHeight)
+                if (Input.GetKeyUp(KeyCode.K) && Isgrounded == false && CurrentHeight <= MaxHeight)
                 {
                     CurrentHeight = MaxHeight + 1;
                     Rigidbody.velocity = new Vector2(Rigidbody.velocity.x, Rigidbody.velocity.y / 1.5f);
