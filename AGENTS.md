@@ -26,6 +26,14 @@ Four `.sln` files exist (`GAL2025-2026.sln`, `GAL2025-2026Main.sln`, `Shaun RC2.
 ## Building
 Build via Unity Editor (File > Build Settings). No CLI build or test commands exist. Target: `StandaloneWindows64`.
 
+## Testing
+Testing belongs to the human. Do not enter Play mode, inject or simulate input, script runtime state checks, or otherwise verify gameplay yourself — even when MCP makes it technically possible.
+
+- Allowed: static checks (console for compile errors, reading serialized values, reasoning from code).
+- Required instead: say what to test, the exact steps, and what a pass looks like; then hand it over and stop.
+- If a bug only reproduces at runtime, report the hypothesis with the evidence you have, plus a reproduction step list, instead of trying to confirm it alone.
+- Never leave the Editor in Play mode or with scenes/assets saved as a side effect of testing.
+
 ## Unity MCP (Editor bridge)
 `com.coplaydev.unity-mcp` 10.3.0 is installed. The Editor exposes a stdio bridge on `127.0.0.1:6401`; MCP clients launch:
 
