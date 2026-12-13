@@ -40,9 +40,9 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
+  - {fileID: -7180856190320568102}
   - {fileID: -2177660479240349108}
   - {fileID: -3982016345522363896}
-  - {fileID: -7180856190320568102}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -212,9 +212,9 @@ AnimatorState:
   m_Speed: 10
   m_CycleOffset: 0
   m_Transitions:
+  - {fileID: 8406927851730784184}
   - {fileID: 3201256703612704955}
   - {fileID: -4332165263885700451}
-  - {fileID: 8406927851730784184}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -469,10 +469,10 @@ AnimatorState:
   m_Speed: 100
   m_CycleOffset: 0
   m_Transitions:
+  - {fileID: 3977750014994077184}
   - {fileID: -5117925855825518345}
   - {fileID: 2397765617334610026}
   - {fileID: 6326346392006431404}
-  - {fileID: 3977750014994077184}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -643,9 +643,9 @@ AnimatorState:
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: 8280217678292889889}
-  - {fileID: -5718560613795665869}
   - {fileID: -5448494440959887172}
+  - {fileID: -5718560613795665869}
+  - {fileID: 8280217678292889889}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -1185,9 +1185,9 @@ AnimatorState:
   m_Speed: 0.5
   m_CycleOffset: 0
   m_Transitions:
+  - {fileID: -2314077245418529388}
   - {fileID: -7837461644971070045}
   - {fileID: 7825508009235163779}
-  - {fileID: -2314077245418529388}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -1456,14 +1456,14 @@ AnimatorState:
   m_Speed: 50
   m_CycleOffset: 0
   m_Transitions:
+  - {fileID: -678577787860691795}
+  - {fileID: 7033881048601708136}
+  - {fileID: -863099819206820843}
   - {fileID: 5257398918030968906}
   - {fileID: 8580492833095761030}
   - {fileID: 2090428476741059783}
   - {fileID: 6441391998227977770}
   - {fileID: 2168525951466043342}
-  - {fileID: -678577787860691795}
-  - {fileID: 7033881048601708136}
-  - {fileID: -863099819206820843}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
