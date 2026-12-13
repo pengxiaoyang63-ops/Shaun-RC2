@@ -200,31 +200,35 @@ public class MainCharacterController : MonoBehaviour
                 animator.SetBool("Idle", true);
                 Rigidbody.velocity = new Vector2(0, Rigidbody.velocity.y);
             }
-                if (Input.GetKeyDown(KeyCode.J) && Input.GetKey(KeyCode.S))
+            // 攻击输入优先级：空中 DATK（S+J）> UATK（W+J）> 普通攻击（J）。
+            // DATK 优先：空中同时按住 W+S 再按 J 时出 DATK（ATK=2），不会被 UATK 抢走。
+            // UATK 次之：按住 W 按 J 出 UATK（ATK=3）。
+            // 普通攻击兜底：不按 W/S 的 J，以及地面的 S+J（地面没有 DATK，与原来一致）出 ATK 1。
+            // 方向技冷却未完成时直接忽略本次 J，不退回 UATK / 普通攻击。
+            if (Input.GetKeyDown(KeyCode.J))
+            {
+                bool wantDATK = Input.GetKey(KeyCode.S) && Isgrounded == false;
+                bool wantUATK = Input.GetKey(KeyCode.W);
+
+                if (wantDATK)
                 {
-                    if (Isgrounded == false)
+                    if (TimesinceLastAttack >= AttackInterval)
                     {
-                        if (TimesinceLastAttack >= AttackInterval)
-                        {
-                            animator.SetInteger("ATK", 2);
-                        }
-                    }
-                    else
-                    {
-                        animator.SetInteger("ATK", 1);
+                        animator.SetInteger("ATK", 2);
                     }
                 }
-                else if (Input.GetKeyDown(KeyCode.J) && Input.GetKey(KeyCode.W))
+                else if (wantUATK)
                 {
                     if (TimesinceLastAttack >= AttackInterval)
                     {
                         animator.SetInteger("ATK", 3);
                     }
                 }
-                else if (Input.GetKeyDown(KeyCode.J) && !Input.GetKey(KeyCode.W))
+                else
                 {
                     animator.SetInteger("ATK", 1);
                 }
+            }
             if ((AnimName == "ATK 0" || AnimName == "ATK 1") && LastAnimName != AnimName)
             {
                 if (Input.GetKey(KeyCode.D))

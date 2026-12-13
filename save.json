@@ -4,5 +4,18 @@
         "y": 0.0
     },
     "playerPositions": [],
-    "items": []
+    "items": [
+        {
+            "itemId": "Sample",
+            "count": 1
+        },
+        {
+            "itemId": "Respawnable",
+            "count": 2
+        },
+        {
+            "itemId": "Sample4",
+            "count": 1
+        }
+    ]
 }
