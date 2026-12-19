@@ -107,8 +107,7 @@ public class CameraControl : MonoBehaviour
 
     private float GetFollowFactor()
     {
-        bool isWalking = playerAnimator != null &&
-                         playerAnimator.GetCurrentAnimatorStateInfo(0).IsName(WalkState);
+        bool isWalking = playerAnimator != null && playerAnimator.GetCurrentAnimatorStateInfo(0).IsName(WalkState);
         float speed = isWalking ? WalkFollowSpeed : FollowSpeed;
         return 1f - Mathf.Exp(-speed * Time.deltaTime);
     }
@@ -155,8 +154,7 @@ public class CameraControl : MonoBehaviour
 
     private float FollowVertical(float currentY, float factor)
     {
-        bool airborne = (playerMovement != null && !playerMovement.onground) ||
-                        (playerBody != null && Mathf.Abs(playerBody.velocity.y) > AirborneSpeedThreshold);
+        bool airborne = (playerMovement != null && !playerMovement.onground) || (playerBody != null && Mathf.Abs(playerBody.velocity.y) > AirborneSpeedThreshold);
         // 落地当帧仍然同步，避免最后一段下落变成缓慢追赶。
         float yCamIndex = (airborne || wasAirborne) ? 0f : 1f - factor;
         wasAirborne = airborne;
